@@ -1,0 +1,102 @@
+-- LEVEL 50 Flashbang UI
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "Level50FlashbangGUI"
+gui.ResetOnSpawn = false
+
+-- Main Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 240, 0, 140)
+frame.Position = UDim2.new(0, 300, 0, 200)
+frame.BackgroundColor3 = Color3.fromRGB(105, 80, 60)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 10)
+
+-- Title Label
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 30)
+title.BackgroundTransparency = 1
+title.Text = "👣 Utility UI"
+title.Font = Enum.Font.FredokaOne
+title.TextSize = 22
+title.TextColor3 = Color3.new(1, 1, 1)
+
+-- Drag Area
+local drag = Instance.new("TextButton", title)
+drag.Size = UDim2.new(1, 0, 1, 0)
+drag.Text = ""
+drag.BackgroundTransparency = 1
+
+-- Drag Functionality
+local dragging, offset
+drag.MouseButton1Down:Connect(function()
+	dragging = true
+	offset = Vector2.new(mouse.X - frame.Position.X.Offset, mouse.Y - frame.Position.Y.Offset)
+end)
+UserInputService.InputEnded:Connect(function()
+	dragging = false
+end)
+RunService.RenderStepped:Connect(function()
+	if dragging then
+		frame.Position = UDim2.new(0, mouse.X - offset.X, 0, mouse.Y - offset.Y)
+	end
+end)
+
+-- Auto Mutation Button (placeholder)
+local mutationBtn = Instance.new("TextButton", frame)
+mutationBtn.Size = UDim2.new(1, -20, 0, 40)
+mutationBtn.Position = UDim2.new(0, 10, 0, 40)
+mutationBtn.BackgroundColor3 = Color3.fromRGB(80, 150, 60)
+mutationBtn.Text = "🧬 Auto Mutation"
+mutationBtn.TextColor3 = Color3.new(1, 1, 1)
+mutationBtn.Font = Enum.Font.FredokaOne
+mutationBtn.TextScaled = true
+Instance.new("UICorner", mutationBtn).CornerRadius = UDim.new(0, 5)
+
+-- LEVEL 50 Button
+local levelBtn = Instance.new("TextButton", frame)
+levelBtn.Size = UDim2.new(1, -20, 0, 40)
+levelBtn.Position = UDim2.new(0, 10, 0, 90)
+levelBtn.BackgroundColor3 = Color3.fromRGB(255, 140, 0)
+levelBtn.Text = "🆙 LEVEL 50"
+levelBtn.TextColor3 = Color3.new(1, 1, 1)
+levelBtn.Font = Enum.Font.FredokaOne
+levelBtn.TextScaled = true
+Instance.new("UICorner", levelBtn).CornerRadius = UDim.new(0, 5)
+
+-- Flashbang Effect
+local function flashbang()
+	local flash = Instance.new("Frame", gui)
+	flash.BackgroundColor3 = Color3.new(1, 1, 1)
+	flash.Size = UDim2.new(1, 0, 1, 0)
+	flash.Position = UDim2.new(0, 0, 0, 0)
+	flash.BackgroundTransparency = 1
+	flash.ZIndex = 999
+	
+	-- Fade in
+	for i = 1, 0, -0.1 do
+		flash.BackgroundTransparency = i
+		wait(0.01)
+	end
+	
+	-- Hold for a short time
+	wait(0.1)
+	
+	-- Fade out
+	for i = 0, 1, 0.05 do
+		flash.BackgroundTransparency = i
+		wait(0.01)
+	end
+	
+	flash:Destroy()
+end
+
+-- Button Click
+levelBtn.MouseButton1Click:Connect(flashbang)
